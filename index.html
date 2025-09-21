@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brochure Enjeux Maritime</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #708993;
+        }
+
+        /* Navigation styles */
+        .topnav {
+            background-color: #708993;
+            padding: 10px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            background-color: #45555c;
+        }
+
+        /* Mobile menu toggle */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero section */
+        .parallax {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+                url("https://images.unsplash.com/photo-1505142468610-359e7d316be0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80");
+            min-height: 100vh;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-text {
+            text-align: center;
+            color: #DED3C4;
+            padding: 20px;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        /* Content sections */
+        .content-section {
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .marin {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect fill="%23708993" width="800" height="600"/><text x="400" y="300" text-anchor="middle" fill="white" font-size="24" font-family="Arial">Image A - Maritime Content</text></svg>');
+        }
+
+        .marin1 {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect fill="%2345555c" width="800" height="600"/><text x="400" y="300" text-anchor="middle" fill="white" font-size="24" font-family="Arial">Image B - Maritime Content</text></svg>');
+        }
+
+        .content-overlay {
+            background: rgba(112, 137, 147, 0.9);
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 0 auto;
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .content-overlay h2 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .content-overlay p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* Responsive styles */
+        @media screen and (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                gap: 0;
+                margin-top: 20px;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                width: 100%;
+            }
+
+            .nav-menu li a {
+                display: block;
+                padding: 15px 0;
+                border-bottom: 1px solid #45555c;
+            }
+
+            .parallax {
+                background-attachment: scroll;
+                min-height: 70vh;
+            }
+
+            .content-section {
+                min-height: auto;
+                padding: 20px 10px;
+            }
+
+            .content-overlay {
+                padding: 20px;
+                margin: 0 10px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .topnav {
+                padding: 10px 15px;
+            }
+
+            .logo img {
+                height: 30px;
+            }
+
+            .hero-text {
+                padding: 15px;
+            }
+
+            .content-overlay {
+                padding: 15px;
+                margin: 0 5px;
+            }
+        }
+
+        /* Accessibility improvements */
+        @media (prefers-reduced-motion: reduce) {
+            .parallax {
+                background-attachment: scroll;
+            }
+
+            .nav-menu li a {
+                transition: none;
+            }
+        }
+
+        /* High contrast mode */
+        @media (prefers-contrast: high) {
+            .nav-menu li a {
+                border: 1px solid white;
+            }
+
+            .content-overlay {
+                border: 2px solid white;
+            }
+        }
+
+
+        .a1 {
+            height: 300px;
+            width: 100%;
+            padding-left: 4px;
+            border: 2px solid black;
+            font-size: 20px;
+             color: white;
+        }
+
+        .a2 {
+            height: 300px;
+            width: 100%;
+            padding-left: 4px;
+            border: 2px solid black;
+            font-size: 20px;
+             color: whitesmoke;
+        }
+
+        .a3 {
+            height: 300px;
+            width: 100%;
+            padding-left: 4px;
+            border: 2px solid black;
+            font-size: 20px;
+             color: white;
+        }
+
+        .b1 {
+            height: 300px;
+            width: 100%;
+            padding-left: 4px;
+            border: 2px solid black;
+            font-size: 20px;
+             color: white;
+        }
+
+        .b2 {
+            height: 300px;
+            width: 100%;
+            padding-left: 4px;
+            border: 2px solid black;
+            font-size: 20px;
+             color: white;
+        }
+
+        .b3 {
+            height: 300px;
+            width: 100%;
+            padding-left: 4px;
+            border: 2px solid black;
+            font-size: 20px;
+            color: white;
+        }
+
+        .div1234 {
+            font-size: x-large;
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            color: white;
+            padding-left: 4px;
+        }
+        .mail{
+            color: white;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topnav">
+        <div class="nav-container">
+            <div class="logo">
+                <img src="./logo-classes-enjeux-maritimes.png" alt="enjeux maritimes">
+            </div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#enjeux">Enjeux Maritimes</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="parallax" id="accueil">
+        <div class="hero-text">
+            <h1>Les Enjeux Maritimes</h1>
+            <p>Sensibilisation, protection et transmission de l'histoire, de la culture et des connaissances liées à la
+                mer aux générations futures</p>
+        </div>
+    </div>
+    <div class="globale">
+        <div class="globale1">
+            <div class="a1">
+                <h2>Enjeux maritimes</h2>
+                <p>Arslen Kita
+                    Mohamed Aziz Ammar
+                    Adam El Bahri
+                    3°6</p>
+                <p>Sensibilisation, protection et transmission de l'histoire, de la culture et des connaissances liées à
+                    la mer aux générations futures</p>
+            </div>
+            <br>
+            <div class="a2">
+                <p>les emplois en rapport avec la mer soutiennent l'économie par le commerce et la pêche, génère des
+                    opportunités d'emploi (directes et indirectes) et stimule le tourisme marin et côtier, tout en
+                    offrant une richesse culturelle et archéologique unique.</p>
+            </div>
+            <br>
+            <div class="a3">
+                <p>Pollution (plastiques et produits chimiques), surpêche, changement climatique (réchauffement
+                    climatique, désoxygénation, etc.), destruction des habitats, mais aussi par des activités
+                    criminelles (piraterie, trafic, etc.) et des risques naturels</p>
+            </div>
+        </div>
+        <br>
+        <div class="global2">
+            <div class="b1">
+                <p>Adopter des gestes simples
+                    :au quotidien
+                    Soutenir les initiatives
+                    .locaux
+                    Sensibilisation et éducation
+                    sur protection de la biodiversité
+                    Créer des aires marines protégées
+                    Identifier et surveiller les espèces
+                    Réduire la production de plastique
+                    Nettoyer les plages et les océans
+                    Gérer la pollution d'origine terrestre</p>
+            </div>
+            <br>
+            <div class="b2">
+                <p>Le principal traité international pour la protection du milieu marin est la Convention sur la
+                    diversité biologique au-delà des juridictions nationales (CDBJ), adoptée par les Nations Unies en
+                    2023 et visant à protéger la haute mer. La France l'a officiellement ratifiée en novembre 2024 et
+                    son entrée en vigueur est prévue début 2026.
+                </p>
+            </div>
+            <br>
+            <div class="b3">
+                <li>Greenpeace</li>
+                <li>wwf</li>
+                <li>Fondation Tara océan</li>
+                <li>Sea shepherd</li>
+                <li>bloom</li>
+                <li>Planète mer</li>
+                <li>Surfer</li>
+                <li>Gardien des coraux</li>
+                <li>Famille de l'eau</li>
+            </div>
+        </div>
+    </div>
+   
+    <div class="div1234">dévelopeur: <br> -Aziz Ammar <br> -Arslen kita
+    <br>pour plus d'information sur les enjeux maritimes,contacter enjeuxmaritimes@ert.tn</div>
+    <li class="mail">✉️ enjeuxmaritimes@ert.tn </li>
+    </div>
+</body>
+
+<script>
+    function toggleMobileMenu() {
+        const navMenu = document.getElementById('navMenu');
+        navMenu.classList.toggle('active');
+    }
+
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+            document.getElementById('navMenu').classList.remove('active');
+        });
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+        const navMenu = document.getElementById('navMenu');
+        const toggle = document.querySelector('.mobile-menu-toggle');
+
+        if (!navMenu.contains(e.target) && !toggle.contains(e.target)) {
+            navMenu.classList.remove('active');
+        }
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+</script>
+</body>
+
+</html>
